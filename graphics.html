@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor a Mile Campaign Graphics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #0d1117;
+            padding: 40px;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .instructions {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 50px 0 25px;
+            color: #7dd3fc;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 10px;
+        }
+
+        .graphics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        /* Story dimensions */
+        .story {
+            width: 270px;
+            height: 480px;
+            background: linear-gradient(180deg, #1a2744 0%, #0f1729 100%);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 25px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Square post dimensions */
+        .square {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(180deg, #1a2744 0%, #0f1729 100%);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .bh {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            line-height: 1.05;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .headline-blue { color: #7dd3fc; }
+        .headline-white { color: white; }
+        .headline-orange { color: #f97316; }
+        .headline-gold { color: #fbbf24; }
+
+        .subtext {
+            font-size: 12px;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .emoji-graphic {
+            font-size: 60px;
+            margin: 15px 0;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .brand {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .brand-icon {
+            width: 16px;
+            height: 16px;
+            background: #7dd3fc;
+            border-radius: 50%;
+        }
+
+        .brand span:first-child {
+            color: white;
+            font-weight: 700;
+        }
+
+        [contenteditable="true"] {
+            outline: 2px dashed #f97316;
+            outline-offset: 2px;
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+
+        .edit-note {
+            background: #21262d;
+            border: 1px solid #30363d;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 700px;
+            font-size: 13px;
+            color: #8b949e;
+        }
+
+        .edit-note strong { color: #7dd3fc; }
+
+        /* Mile Tracker Styles */
+        .mile-tracker {
+            width: 400px;
+            background: linear-gradient(180deg, #1a2744 0%, #0f1729 100%);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .mile-tracker .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mile-tracker .title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: #7dd3fc;
+        }
+
+        .mile-tracker .subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+
+        .miles-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .mile-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mile-dot.available {
+            background: #30363d;
+            color: #8b949e;
+            border: 2px dashed #8b949e;
+        }
+
+        .mile-dot.sponsored {
+            background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+            color: #0f1729;
+            border: none;
+            box-shadow: 0 2px 10px rgba(125, 211, 252, 0.4);
+        }
+
+        .mile-dot.special {
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #0f1729;
+        }
+
+        .tracker-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid #30363d;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: #7dd3fc;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Dedication Card */
+        .dedication-card {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #1a2744 0%, #0f1729 100%);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .mile-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 30px rgba(125, 211, 252, 0.4);
+        }
+
+        .mile-badge .mile-text {
+            font-size: 12px;
+            color: #0f1729;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .mile-badge .mile-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            color: #0f1729;
+            line-height: 1;
+        }
+
+        .dedication-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .dedication-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .sponsored-by {
+            font-size: 13px;
+            color: #7dd3fc;
+        }
+
+        /* Countdown timer style */
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: #f97316;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7dd3fc, #38bdf8);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+        }
+    </style>
+</head>
+<body>
+    <h1>🏃 Sponsor a Mile Campaign</h1>
+    <p class="instructions">48-hour campaign graphics. Screenshot to share!</p>
+
+    <div class="edit-note">
+        <strong>Campaign Concept:</strong> Instead of generic donations, supporters sponsor individual miles ($36/mile). Each mile can be dedicated to someone/something meaningful. Creates urgency with 48-hour window.
+    </div>
+
+    <h2 class="section-title">📣 Launch Announcement Graphics</h2>
+
+    <div class="graphics-row">
+        <!-- Main Launch Story -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-blue">SPONSOR A MILE.</div>
+                <div class="headline-white">GET ME TO THE</div>
+                <div class="headline-orange">FINISH LINE.</div>
+            </div>
+            <div class="subtext">26.2 MILES. 26.2 CHANCES TO<br>MAKE A DIFFERENCE.</div>
+            <div class="emoji-graphic">🏃‍♂️</div>
+            <div style="background: #f97316; color: white; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 12px; margin-top: 10px;">
+                48 HOURS ONLY
+            </div>
+            <div style="margin-top: 15px; font-size: 11px; color: rgba(255,255,255,0.7);">
+                <span contenteditable="true">$36</span> per mile • Dedicate to someone special
+            </div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- How It Works Story -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-blue">HOW IT WORKS</div>
+            </div>
+            <div style="text-align: left; margin-top: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+                    <div style="width: 36px; height: 36px; background: #7dd3fc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0f1729;">1</div>
+                    <div style="font-size: 13px; color: white;">Pick a mile (1-26.2)</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+                    <div style="width: 36px; height: 36px; background: #7dd3fc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0f1729;">2</div>
+                    <div style="font-size: 13px; color: white;">Donate <span contenteditable="true">$36</span></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+                    <div style="width: 36px; height: 36px; background: #7dd3fc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0f1729;">3</div>
+                    <div style="font-size: 13px; color: white;">Dedicate it to someone</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 36px; height: 36px; background: #f97316; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white;">4</div>
+                    <div style="font-size: 13px; color: white;">I'll run it for them! ❤️</div>
+                </div>
+            </div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Example Dedications -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-blue">DEDICATE A MILE</div>
+                <div class="headline-white">TO SOMEONE SPECIAL</div>
+            </div>
+            <div style="margin-top: 25px; text-align: left;">
+                <div style="background: rgba(125,211,252,0.15); padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #7dd3fc;">
+                    <div style="font-size: 10px; color: #7dd3fc;">MILE 1</div>
+                    <div style="font-size: 13px; color: white;">"For my kids"</div>
+                </div>
+                <div style="background: rgba(125,211,252,0.15); padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #7dd3fc;">
+                    <div style="font-size: 10px; color: #7dd3fc;">MILE 13</div>
+                    <div style="font-size: 13px; color: white;">"In memory of Grandma"</div>
+                </div>
+                <div style="background: rgba(249,115,22,0.2); padding: 12px 15px; border-radius: 8px; border-left: 3px solid #f97316;">
+                    <div style="font-size: 10px; color: #f97316;">MILE 26.2</div>
+                    <div style="font-size: 13px; color: white;">"For everyone who didn't give up"</div>
+                </div>
+            </div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- 48 Hour Countdown -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-orange">48 HOURS</div>
+                <div class="headline-white">TO SPONSOR A MILE</div>
+            </div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" contenteditable="true">47</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" contenteditable="true">32</div>
+                    <div class="countdown-label">Mins</div>
+                </div>
+            </div>
+            <div class="emoji-graphic">⏰</div>
+            <div class="subtext">CLAIM YOUR MILE BEFORE<br>SOMEONE ELSE DOES</div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">📊 Mile Tracker (Progress Updates)</h2>
+
+    <div class="graphics-row">
+        <!-- Mile Tracker - Early -->
+        <div class="mile-tracker">
+            <div class="header">
+                <div class="title">SPONSOR A MILE</div>
+                <div class="subtitle">Help me reach the finish line!</div>
+            </div>
+            <div class="miles-grid">
+                <div class="mile-dot sponsored">1</div>
+                <div class="mile-dot sponsored">2</div>
+                <div class="mile-dot sponsored">3</div>
+                <div class="mile-dot available">4</div>
+                <div class="mile-dot available">5</div>
+                <div class="mile-dot sponsored">6</div>
+                <div class="mile-dot available">7</div>
+                <div class="mile-dot available">8</div>
+                <div class="mile-dot available">9</div>
+                <div class="mile-dot available">10</div>
+                <div class="mile-dot available">11</div>
+                <div class="mile-dot available">12</div>
+                <div class="mile-dot sponsored">13</div>
+                <div class="mile-dot available">14</div>
+                <div class="mile-dot available">15</div>
+                <div class="mile-dot available">16</div>
+                <div class="mile-dot available">17</div>
+                <div class="mile-dot available">18</div>
+                <div class="mile-dot available">19</div>
+                <div class="mile-dot available">20</div>
+                <div class="mile-dot available">21</div>
+                <div class="mile-dot available">22</div>
+                <div class="mile-dot available">23</div>
+                <div class="mile-dot available">24</div>
+                <div class="mile-dot available">25</div>
+                <div class="mile-dot available">26</div>
+                <div class="mile-dot special">.2</div>
+            </div>
+            <div class="tracker-stats">
+                <div class="stat">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Sponsored</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">22</div>
+                    <div class="stat-label">Available</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$180</div>
+                    <div class="stat-label">Raised</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px; font-size: 11px; color: #7dd3fc;">
+                🔵 Sponsored &nbsp; ⚪ Available &nbsp; 🟠 Special
+            </div>
+        </div>
+
+        <!-- Mile Tracker - Almost Full -->
+        <div class="mile-tracker">
+            <div class="header">
+                <div class="title">🔥 ALMOST SOLD OUT!</div>
+                <div class="subtitle">Only a few miles left!</div>
+            </div>
+            <div class="miles-grid">
+                <div class="mile-dot sponsored">1</div>
+                <div class="mile-dot sponsored">2</div>
+                <div class="mile-dot sponsored">3</div>
+                <div class="mile-dot sponsored">4</div>
+                <div class="mile-dot sponsored">5</div>
+                <div class="mile-dot sponsored">6</div>
+                <div class="mile-dot available">7</div>
+                <div class="mile-dot sponsored">8</div>
+                <div class="mile-dot sponsored">9</div>
+                <div class="mile-dot sponsored">10</div>
+                <div class="mile-dot sponsored">11</div>
+                <div class="mile-dot sponsored">12</div>
+                <div class="mile-dot sponsored">13</div>
+                <div class="mile-dot sponsored">14</div>
+                <div class="mile-dot sponsored">15</div>
+                <div class="mile-dot available">16</div>
+                <div class="mile-dot sponsored">17</div>
+                <div class="mile-dot sponsored">18</div>
+                <div class="mile-dot sponsored">19</div>
+                <div class="mile-dot sponsored">20</div>
+                <div class="mile-dot available">21</div>
+                <div class="mile-dot sponsored">22</div>
+                <div class="mile-dot sponsored">23</div>
+                <div class="mile-dot sponsored">24</div>
+                <div class="mile-dot sponsored">25</div>
+                <div class="mile-dot sponsored">26</div>
+                <div class="mile-dot special">.2</div>
+            </div>
+            <div class="tracker-stats">
+                <div class="stat">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Sponsored</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Available</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$864</div>
+                    <div class="stat-label">Raised</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px; font-size: 11px; color: #f97316; font-weight: 700;">
+                ⚡ CLAIM YOURS BEFORE THEY'RE GONE
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">🎁 "I Sponsored a Mile" (Shareable by Donors)</h2>
+
+    <div class="graphics-row">
+        <!-- Dedication Card 1 -->
+        <div class="dedication-card">
+            <div class="bh" style="position: absolute; top: 20px;">B"H</div>
+            <div class="mile-badge">
+                <div class="mile-text">Mile</div>
+                <div class="mile-number" contenteditable="true">13</div>
+            </div>
+            <div class="dedication-label">Dedicated to</div>
+            <div class="dedication-text" contenteditable="true">"My Grandmother"</div>
+            <div class="sponsored-by">Sponsored by <span contenteditable="true">Sarah K.</span></div>
+            <div style="margin-top: 15px; font-size: 11px; color: rgba(255,255,255,0.6);">
+                Supporting <span contenteditable="true">@RunnerName</span>'s marathon for Friendship Circle
+            </div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Dedication Card 2 -->
+        <div class="dedication-card">
+            <div class="bh" style="position: absolute; top: 20px;">B"H</div>
+            <div class="mile-badge" style="background: linear-gradient(135deg, #fbbf24, #f97316);">
+                <div class="mile-text">Mile</div>
+                <div class="mile-number" contenteditable="true">26.2</div>
+            </div>
+            <div class="dedication-label">Dedicated to</div>
+            <div class="dedication-text" contenteditable="true">"Everyone Who Never Gives Up"</div>
+            <div class="sponsored-by">Sponsored by <span contenteditable="true">David M.</span></div>
+            <div style="margin-top: 15px; font-size: 11px; color: rgba(255,255,255,0.6);">
+                Supporting <span contenteditable="true">@RunnerName</span>'s marathon for Friendship Circle
+            </div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Dedication Card 3 -->
+        <div class="dedication-card">
+            <div class="bh" style="position: absolute; top: 20px;">B"H</div>
+            <div class="mile-badge">
+                <div class="mile-text">Mile</div>
+                <div class="mile-number" contenteditable="true">1</div>
+            </div>
+            <div class="dedication-label">Dedicated to</div>
+            <div class="dedication-text" contenteditable="true">"My Kids"</div>
+            <div class="sponsored-by">Sponsored by <span contenteditable="true">Mom</span></div>
+            <div style="margin-top: 15px; font-size: 11px; color: rgba(255,255,255,0.6);">
+                Supporting <span contenteditable="true">@RunnerName</span>'s marathon for Friendship Circle
+            </div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">⏰ Urgency Updates</h2>
+
+    <div class="graphics-row">
+        <!-- Last Few Miles -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-orange">ONLY</div>
+                <div class="headline-white" style="font-size: 60px;" contenteditable="true">3</div>
+                <div class="headline-white">MILES LEFT!</div>
+            </div>
+            <div class="emoji-graphic">🔥</div>
+            <div class="subtext">MILES <span contenteditable="true">7, 16, 21</span> ARE<br>STILL AVAILABLE</div>
+            <div style="background: #f97316; color: white; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 11px;">
+                CLAIM YOURS NOW
+            </div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Last Hours -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-orange">FINAL HOURS!</div>
+            </div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" contenteditable="true">6</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" contenteditable="true">24</div>
+                    <div class="countdown-label">Mins</div>
+                </div>
+            </div>
+            <div class="subtext">LAST CHANCE TO SPONSOR<br>A MILE BEFORE I RUN!</div>
+            <div class="emoji-graphic">⏰</div>
+            <div style="position: absolute; bottom: 60px; font-size: 11px; color: rgba(255,255,255,0.7);" contenteditable="true">teamfriendship.org/yourname</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Sold Out Celebration -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-gold">ALL MILES</div>
+                <div class="headline-white">SPONSORED!</div>
+            </div>
+            <div class="emoji-graphic">🎉</div>
+            <div class="subtext">26.2 PEOPLE BELIEVED IN ME.<br>26.2 DEDICATIONS. 1 RACE.</div>
+            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: #7dd3fc; margin-top: 10px;" contenteditable="true">$943</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.7);">RAISED FOR FRIENDSHIP CIRCLE</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+
+        <!-- Race Day Story -->
+        <div class="story">
+            <div class="bh">B"H</div>
+            <div class="headline">
+                <div class="headline-blue">RACE DAY.</div>
+                <div class="headline-white">RUNNING YOUR MILES.</div>
+            </div>
+            <div class="emoji-graphic">🏃‍♂️</div>
+            <div style="text-align: left; margin-top: 15px;">
+                <div style="font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 8px;">
+                    <span style="color: #7dd3fc;">Mile 1:</span> For <span contenteditable="true">Sarah's kids</span>
+                </div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 8px;">
+                    <span style="color: #7dd3fc;">Mile 2:</span> For <span contenteditable="true">David's mom</span>
+                </div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.8);">
+                    <span style="color: #7dd3fc;">Mile 3:</span> For <span contenteditable="true">Rachel's students</span>
+                </div>
+            </div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 15px;">...and 23 more dedications</div>
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <span>Team</span>Friendship
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-note" style="margin-top: 40px;">
+        <strong>Campaign Flow:</strong><br>
+        1. <strong>Launch:</strong> Post announcement + how it works + dedication examples<br>
+        2. <strong>During:</strong> Update mile tracker as sponsorships come in (creates FOMO!)<br>
+        3. <strong>Share:</strong> Send donors their dedication card to post<br>
+        4. <strong>Urgency:</strong> Post "only X miles left!" updates<br>
+        5. <strong>Race Day:</strong> Share who you're running each mile for!
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor a Mile - Interactive Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #0d1117;
+            padding: 20px;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8b949e;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .instructions {
+            background: #21262d;
+            border: 1px solid #30363d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #8b949e;
+        }
+
+        .instructions strong {
+            color: #7dd3fc;
+        }
+
+        /* The Tracker Card - This is what gets screenshotted */
+        .tracker-card {
+            background: linear-gradient(180deg, #1a2744 0%, #0f1729 100%);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .tracker-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .tracker-bh {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .tracker-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: #7dd3fc;
+        }
+
+        .tracker-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+
+        .runner-name {
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed #7dd3fc;
+            color: #7dd3fc;
+            font-size: 13px;
+            font-family: 'Open Sans', sans-serif;
+            text-align: center;
+            width: 150px;
+            padding: 2px 5px;
+        }
+
+        .runner-name:focus {
+            outline: none;
+            border-bottom-style: solid;
+        }
+
+        .miles-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .mile {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .mile.available {
+            background: #30363d;
+            color: #8b949e;
+            border: 2px dashed #8b949e;
+        }
+
+        .mile.available:hover {
+            background: #3d444d;
+            border-color: #7dd3fc;
+            color: #7dd3fc;
+        }
+
+        .mile.sponsored {
+            background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+            color: #0f1729;
+            border: none;
+            box-shadow: 0 2px 10px rgba(125, 211, 252, 0.4);
+        }
+
+        .mile.special {
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #0f1729;
+        }
+
+        .mile.special.available {
+            background: #30363d;
+            border: 2px dashed #f97316;
+            color: #f97316;
+        }
+
+        .tracker-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: #7dd3fc;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tracker-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .tracker-url {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            font-family: 'Open Sans', sans-serif;
+            text-align: center;
+            width: 100%;
+            padding: 5px;
+        }
+
+        .tracker-url:focus {
+            outline: none;
+            color: #7dd3fc;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 15px;
+        }
+
+        .brand-icon {
+            width: 18px;
+            height: 18px;
+            background: #7dd3fc;
+            border-radius: 50%;
+        }
+
+        .brand-text span:first-child {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Controls outside the card */
+        .controls {
+            background: #21262d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            font-size: 12px;
+            color: #8b949e;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: #7dd3fc;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #7dd3fc;
+            color: #0f1729;
+        }
+
+        .btn-primary:hover {
+            background: #38bdf8;
+        }
+
+        .btn-secondary {
+            background: #30363d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #3d444d;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.available {
+            background: #30363d;
+            border: 2px dashed #8b949e;
+        }
+
+        .legend-dot.sponsored {
+            background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+        }
+
+        /* Dedication Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #21262d;
+            border-radius: 12px;
+            padding: 25px;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: #7dd3fc;
+            margin-bottom: 5px;
+        }
+
+        .modal-subtitle {
+            font-size: 13px;
+            color: #8b949e;
+            margin-bottom: 20px;
+        }
+
+        .dedication-input {
+            width: 100%;
+            padding: 12px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .dedication-input:focus {
+            outline: none;
+            border-color: #7dd3fc;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+        }
+
+        /* Screenshot hint */
+        .screenshot-hint {
+            background: linear-gradient(90deg, #7dd3fc, #38bdf8);
+            color: #0f1729;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏃 Sponsor a Mile Tracker</h1>
+        <p class="subtitle">Click miles to mark as sponsored, then screenshot!</p>
+
+        <div class="instructions">
+            <strong>How to use:</strong><br>
+            1. Click any mile to toggle sponsored/available<br>
+            2. Click a sponsored mile again to add a dedication<br>
+            3. Edit the runner name and URL below<br>
+            4. Screenshot the tracker card to share!
+        </div>
+
+        <!-- The Tracker Card -->
+        <div class="tracker-card" id="trackerCard">
+            <div class="tracker-header">
+                <div class="tracker-bh">B"H</div>
+                <div class="tracker-title">SPONSOR A MILE</div>
+                <div class="tracker-subtitle">
+                    Help <input type="text" class="runner-name" id="runnerName" value="Runner Name" /> reach the finish line!
+                </div>
+            </div>
+
+            <div class="miles-grid" id="milesGrid">
+                <!-- Miles will be generated by JavaScript -->
+            </div>
+
+            <div class="tracker-stats">
+                <div class="stat">
+                    <div class="stat-number" id="sponsoredCount">0</div>
+                    <div class="stat-label">Sponsored</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="availableCount">27</div>
+                    <div class="stat-label">Available</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="totalRaised">$0</div>
+                    <div class="stat-label">Raised</div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot sponsored"></div>
+                    <span>Sponsored</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot available"></div>
+                    <span>Available</span>
+                </div>
+            </div>
+
+            <div class="tracker-footer">
+                <input type="text" class="tracker-url" id="trackerUrl" value="teamfriendship.org/yourname" />
+                <div class="brand">
+                    <div class="brand-icon"></div>
+                    <div class="brand-text"><span>Team</span>Friendship</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screenshot-hint">
+            📸 Screenshot the card above to share on social media!
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label class="control-label">Price per mile ($)</label>
+                <input type="number" class="control-input" id="pricePerMile" value="36" />
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="resetAll()">Reset All</button>
+                <button class="btn btn-secondary" onclick="sponsorRandom()">Random +1</button>
+                <button class="btn btn-primary" onclick="sponsorAll()">Sponsor All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedication Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-title">MILE <span id="modalMileNumber">1</span></div>
+            <div class="modal-subtitle">Add a dedication (optional)</div>
+            <input type="text" class="dedication-input" id="dedicationInput" placeholder="e.g., For my kids" />
+            <div style="font-size: 12px; color: #8b949e; margin-bottom: 15px;">
+                Sponsored by:
+                <input type="text" class="dedication-input" id="sponsorName" placeholder="Donor name" style="margin-top: 8px; margin-bottom: 0;" />
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveDedication()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mile data
+        const miles = [];
+        const mileLabels = [...Array(26).keys()].map(i => i + 1).concat(['.2']);
+
+        // Initialize miles
+        mileLabels.forEach((label, index) => {
+            miles.push({
+                number: label,
+                sponsored: false,
+                dedication: '',
+                sponsor: '',
+                isSpecial: label === '.2'
+            });
+        });
+
+        let currentMileIndex = null;
+        let pricePerMile = 36;
+
+        // Render miles grid
+        function renderMiles() {
+            const grid = document.getElementById('milesGrid');
+            grid.innerHTML = '';
+
+            miles.forEach((mile, index) => {
+                const div = document.createElement('div');
+                div.className = `mile ${mile.sponsored ? 'sponsored' : 'available'} ${mile.isSpecial ? 'special' : ''}`;
+                div.textContent = mile.number;
+                div.onclick = () => toggleMile(index);
+
+                if (mile.dedication) {
+                    div.title = `${mile.dedication} - ${mile.sponsor}`;
+                }
+
+                grid.appendChild(div);
+            });
+
+            updateStats();
+        }
+
+        // Toggle mile sponsored status
+        function toggleMile(index) {
+            if (miles[index].sponsored) {
+                // Already sponsored - open modal to edit dedication
+                currentMileIndex = index;
+                document.getElementById('modalMileNumber').textContent = miles[index].number;
+                document.getElementById('dedicationInput').value = miles[index].dedication;
+                document.getElementById('sponsorName').value = miles[index].sponsor;
+                document.getElementById('modalOverlay').classList.add('active');
+            } else {
+                // Mark as sponsored
+                miles[index].sponsored = true;
+                renderMiles();
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            pricePerMile = parseInt(document.getElementById('pricePerMile').value) || 36;
+            const sponsored = miles.filter(m => m.sponsored).length;
+            const available = miles.length - sponsored;
+            const raised = sponsored * pricePerMile;
+
+            document.getElementById('sponsoredCount').textContent = sponsored;
+            document.getElementById('availableCount').textContent = available;
+            document.getElementById('totalRaised').textContent = '$' + raised;
+        }
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            currentMileIndex = null;
+        }
+
+        function saveDedication() {
+            if (currentMileIndex !== null) {
+                const dedication = document.getElementById('dedicationInput').value;
+                const sponsor = document.getElementById('sponsorName').value;
+
+                if (dedication === '' && sponsor === '') {
+                    // If both empty, unmark as sponsored
+                    miles[currentMileIndex].sponsored = false;
+                }
+
+                miles[currentMileIndex].dedication = dedication;
+                miles[currentMileIndex].sponsor = sponsor;
+                renderMiles();
+            }
+            closeModal();
+        }
+
+        // Control functions
+        function resetAll() {
+            miles.forEach(mile => {
+                mile.sponsored = false;
+                mile.dedication = '';
+                mile.sponsor = '';
+            });
+            renderMiles();
+        }
+
+        function sponsorRandom() {
+            const available = miles.filter((m, i) => !m.sponsored);
+            if (available.length > 0) {
+                const randomIndex = miles.findIndex(m => m === available[Math.floor(Math.random() * available.length)]);
+                miles[randomIndex].sponsored = true;
+                renderMiles();
+            }
+        }
+
+        function sponsorAll() {
+            miles.forEach(mile => mile.sponsored = true);
+            renderMiles();
+        }
+
+        // Price change listener
+        document.getElementById('pricePerMile').addEventListener('change', updateStats);
+
+        // Initialize
+        renderMiles();
+
+        // Close modal on outside click
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
